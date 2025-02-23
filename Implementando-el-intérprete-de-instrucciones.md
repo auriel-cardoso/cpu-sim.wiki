@@ -1,13 +1,12 @@
-Para el interprete de instrucciones tendremos que implementar tanto la estructura PCB como las instrucciones:
-- Las instrucciones serán implementadas internamente por simples funciones en C que manipulen los "registros" de la estructura.
-- ¿Cómo es que las funciones conocerán que registros manipular? las funciones solo manipularán direcciones en memoria, será el interprete disponible el que será capaz de decodificar y determinar los registros a manipular.
-- El PCB será el que contendrá los registros, será manipulado al ejecutar las instrucciones.
-- Una instrucción cargada será almacenada de forma compacta en una estructura, contendrá un apuntador a la función que realizará y dos cadenas indicando que registros serán manipulados.
-- Al ejecutarse una instrucción, esta tomará el PCB y lo manipulará.
 
-## Decodificación
-Las instrucciones serán tomadas desde una cadena, esta cadena será interpretada parte en parte
-- Primero identificamos la instrucción
-- Después, el primer argumento
-- Y si se es provisto tomamos el tercer argumento.
-Identificaremos el registro del que se trata
+# Cómo se implementará primero
+El interprete de instrucciones será algo simple, tendremos una estructura PCB que será manipulada por una instrucción que haya sido decodificada. La decodificación determinará que instrucción y que registros manipular dentro de PCB.
+- Las instrucciones serán implementadas internamente por simples funciones en C que manipulen los "registros" de la estructura, estos únicamente podrán manipular los "registros" del PCB indicado.
+- Haremos una correspondencia de registros a índices de un arreglo así la cadena "AX" corresponderá con el valor entero de una enumeración 
+- El registro IR será también un entero, este será codificado de forma que se usarán los siguientes bits: 0-4 instrucción, 5-8 registro a, 9-12 registro b, 12-32 desocupado.
+- Una instrucción cargada será almacenada de forma compacta en una estructura, contendrá un apuntador a la función que realizará y dos cadenas indicando que registros serán manipulados.
+
+# Como será implementado después
+Será requerida una factorización del código que separe bien lo que es el hardware simulado y el sistema operativo diseñado sobre ese hardware. Principalmente tendrá que ser separado el PCB de la ejecución de instrucciones, así primeramente las instrucciones solo manipularán registros y no se preocuparán de nada del PCB.
+- Podría hacer una estructura de datos que sea llamada CPU.
+- Falta también hacer que las instrucciones puedan tomar valores enteros.z

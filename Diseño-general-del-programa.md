@@ -15,5 +15,8 @@ Para facilitar el desarrollo de esta CPU se le dará una frecuencia de actualiza
 - Haremos una correspondencia de registros a índices de un arreglo así la cadena "AX" corresponderá con el valor entero de una enumeración 
 - El registro IR será también un entero, este será codificado de forma que se usarán los siguientes bits: 0-6 instrucción, 7-12 registro a, 13-18 registro b, 19-32 desocupado.
 
+## Instrucciones de registros vs inmediatas
+La CPU al decodificar instrucciones tendrá que determinar si una instrucción utiliza únicamente registros o utiliza un valor inmediato, para conocer si esta es una u otra se usará una unión etiquetada que indicará si la instrucción es inmediata o no. 
+
 ## Front-end del simulador
 El front-end mostrará en una interfaz de terminal el estado actual de la CPU así como mensajes de depuración generados por ella y un prompt de comandos disponible que permitirá modificar la ejecución de la CPU interactivamente.
